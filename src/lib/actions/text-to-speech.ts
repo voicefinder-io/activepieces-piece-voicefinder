@@ -28,11 +28,13 @@ export const textToSpeech = createAction({
       refreshers: [],
       options: async ({ auth }) => {
         if (!auth) return { disabled: true, options: [], placeholder: 'Connect your account first' };
+        // The dropdown receives the connection value ({ secret_text }), not the raw key
+        const apiKey = typeof auth === 'string' ? auth : (auth as { secret_text: string }).secret_text;
         const options: { label: string; value: string }[] = [];
         let token: string | undefined;
         for (let page = 0; page < 20; page++) {
           const res = await voicefinderRequest<VoicesPage>({
-            apiKey: auth as unknown as string,
+            apiKey,
             method: HttpMethod.GET,
             path: '/voices',
             queryParams: { page_size: '100', ...(token ? { next_page_token: token } : {}) },
