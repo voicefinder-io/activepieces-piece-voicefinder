@@ -2,16 +2,38 @@
   "name": "activepieces-piece-voicefinder",
   "version": "0.1.0",
   "description": "Activepieces community piece for Voicefinder: realistic AI text to speech with the Voyager 1 model (800+ voices, 68 languages).",
-  "keywords": ["activepieces", "activepieces-piece", "voicefinder", "text-to-speech", "tts", "ai-voice", "voiceover"],
+  "keywords": [
+    "activepieces",
+    "activepieces-piece",
+    "voicefinder",
+    "text-to-speech",
+    "tts",
+    "ai-voice",
+    "voiceover"
+  ],
   "license": "MIT",
   "homepage": "https://voicefinder.io/en/developers",
-  "author": { "name": "Voicefinder", "email": "support@voicefinder.io", "url": "https://voicefinder.io" },
-  "repository": { "type": "git", "url": "git+https://github.com/voicefinder-io/activepieces-piece-voicefinder.git" },
+  "author": {
+    "name": "Voicefinder",
+    "email": "support@voicefinder.io",
+    "url": "https://voicefinder.io"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/voicefinder-io/activepieces-piece-voicefinder.git"
+  },
   "type": "commonjs",
   "main": "./dist/index.js",
   "types": "./dist/index.d.ts",
-  "files": ["dist", "README.md", "LICENSE"],
-  "publishConfig": { "access": "public", "provenance": true },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "publishConfig": {
+    "access": "public",
+    "provenance": true
+  },
   "scripts": {
     "build": "tsc -p tsconfig.json",
     "prepublishOnly": "npm run build"
@@ -19,7 +41,8 @@
   "dependencies": {
     "@activepieces/pieces-common": "0.12.5",
     "@activepieces/pieces-framework": "0.32.0",
-    "tslib": "2.6.2"
+    "tslib": "2.6.2",
+    "@activepieces/shared": "0.95.1"
   },
   "devDependencies": {
     "@types/node": "^22.0.0",
